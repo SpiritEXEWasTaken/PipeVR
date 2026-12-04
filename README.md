@@ -9,11 +9,11 @@
 
 [![Download APK](https://img.shields.io/badge/Download-APK-2185A6?logo=android&logoColor=white)](https://github.com/SpiritEXEWasTaken/PipeVR/releases/latest/download/PipeVR-arm64.apk) [![Install with FrameDrop](https://img.shields.io/badge/Steam%20Frame-Install%20with%20FrameDrop-1b2838?logo=steam&logoColor=white)](https://framedropvr.com/install?manifest=https%3A%2F%2Fraw.githubusercontent.com%2FSpiritEXEWasTaken%2FPipeVR%2Fmain%2Fpipevr.framedrop.json)
 
-![Mostly coded by Claude Code](https://img.shields.io/badge/mostly%20coded%20by-Claude%20Code-D97757)
+![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757)
 ![Last commit](https://img.shields.io/github/last-commit/SpiritEXEWasTaken/PipeVR)
 
 > [!WARNING]
-> **Mostly coded by Claude Code.** This project was written mostly by an AI coding assistant and only lightly reviewed by a human. It is an app you install on a headset that streams video from the internet, so read the code and test it before you install it.
+> **AI-assisted.** This project was written with an AI coding assistant and only lightly reviewed by a human. It is an app you install on a headset that streams video from the internet, so read the code and test it before you install it.
 
 An all-in-one video and streaming app for VR headsets (Meta Quest, Pico, Steam Frame and other Android-based headsets), built on [PipePipe](https://codeberg.org/NullPointerException/PipePipe).
 
