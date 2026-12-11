@@ -1,8 +1,10 @@
 package org.schabi.newpipe.pipevr
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
@@ -31,6 +33,9 @@ class YouTubeSignInActivity : AppCompatActivity() {
     private lateinit var codeView: TextView
     private lateinit var qrView: ImageView
     private lateinit var statusView: TextView
+
+    /** the address that opens the activation page with the current code filled in */
+    private var currentUrl: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Localization.assureCorrectAppLanguage(this)
@@ -90,10 +95,19 @@ class YouTubeSignInActivity : AppCompatActivity() {
             setPadding(0, dp(24), 0, dp(16))
         }
         left.addView(statusView)
-        left.addView(Button(this).apply {
+        val buttons = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        buttons.addView(Button(this).apply {
+            setText(R.string.pipevr_open_in_browser)
+            setOnClickListener { openInBrowser() }
+        })
+        buttons.addView(Button(this).apply {
             setText(R.string.cancel)
             setOnClickListener { finish() }
         })
+        left.addView(buttons)
         row.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
 
         val right = LinearLayout(this).apply {
@@ -116,6 +130,16 @@ class YouTubeSignInActivity : AppCompatActivity() {
 
     private fun ui(block: () -> Unit) = runOnUiThread { if (!isFinishing) block() }
 
+    /** Opens the activation page in the device's browser, with the code already filled in. */
+    private fun openInBrowser() {
+        val url = currentUrl ?: YouTubeTvAuth.ACTIVATE_URL
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: Exception) {
+            ui { statusView.text = getString(R.string.pipevr_sign_in_error, e.message) }
+        }
+    }
+
     private fun signInLoop() {
         var errors = 0
         while (running) {
@@ -128,6 +152,7 @@ class YouTubeSignInActivity : AppCompatActivity() {
                 continue
             }
             val qr = makeQr(code.qrUrl)
+            currentUrl = code.qrUrl
             ui {
                 codeView.text = code.userCode
                 qrView.setImageBitmap(qr)

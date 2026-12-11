@@ -8,6 +8,7 @@
     <string name="pipevr_sign_in_step1">On your phone or computer, go to</string>
     <string name="pipevr_sign_in_step2">and enter this code:</string>
     <string name="pipevr_sign_in_scan">Or scan with your phone</string>
+    <string name="pipevr_open_in_browser">Open in your browser</string>
     <string name="pipevr_sign_in_getting_code">Getting a code from YouTube…</string>
     <string name="pipevr_sign_in_waiting">Waiting for you to approve the sign-in…</string>
     <string name="pipevr_sign_in_loading_channels">Signed in! Loading your channels…</string>
