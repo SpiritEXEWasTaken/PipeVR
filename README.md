@@ -19,6 +19,9 @@ An all-in-one video and streaming app for VR headsets (Meta Quest, Pico, Steam F
 
 No ads, SponsorBlock built in, Return YouTube Dislike, and a native VR mode.
 
+> **Not on a headset? Use [BetterPipe](https://github.com/SpiritEXEWasTaken/BetterPipe) instead.**
+> It is the same app made for phones and tablets: every feature here, without the VR mode.
+
 ## What it does
 
 - **Sites:** YouTube, Twitch, Kick, Patreon, Floatplane, Rumble, Odysee, Dailymotion, Vimeo, Nebula, BiliBili and NicoNico. "Search all sites" searches all of them at once.
