@@ -175,7 +175,8 @@
         <!-- PipeVR: YouTube TV style "sign in with a code" and account switching -->
         <activity
             android:name=".pipevr.YouTubeSignInActivity"
-            android:label="@string/pipevr_sign_in_title" />
+            android:label="@string/pipevr_sign_in_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density" />
         <activity
             android:name=".pipevr.YouTubeAccountsActivity"
             android:label="@string/pipevr_accounts_title" />
