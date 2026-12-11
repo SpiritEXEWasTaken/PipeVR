@@ -37,7 +37,7 @@ class YouTubeAccountsActivity : AppCompatActivity() {
         initialSelection = YouTubeAccountManager.getSelected()
         list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(32), dp(24), dp(32), dp(24))
+            setPadding(dp(16), dp(24), dp(16), dp(24))
         }
         setContentView(ScrollView(this).apply { addView(list) })
     }
@@ -116,7 +116,8 @@ class YouTubeAccountsActivity : AppCompatActivity() {
             } else {
                 avatar.setImageResource(R.drawable.ic_account)
             }
-            addView(texts)
+            addView(texts, LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             isClickable = true
             isFocusable = true
             val outValue = TypedValue()

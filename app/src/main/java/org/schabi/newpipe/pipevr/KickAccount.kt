@@ -7,9 +7,11 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.util.TypedValue
 import android.webkit.CookieManager
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -77,6 +79,11 @@ class KickAccountActivity : AppCompatActivity() {
     private lateinit var root: LinearLayout
     private var changed = false
 
+    /** a phone held upright or a small screen: less side padding */
+    private val isNarrowScreen: Boolean
+        get() = resources.configuration.screenWidthDp < 600
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Localization.assureCorrectAppLanguage(this)
         super.onCreate(savedInstanceState)
@@ -84,10 +91,13 @@ class KickAccountActivity : AppCompatActivity() {
         title = getString(R.string.pipevr_kick_account)
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = dp(32)
+            val pad = dp(if (isNarrowScreen) 16 else 32)
             setPadding(pad, pad, pad, pad)
         }
-        setContentView(root)
+        setContentView(ScrollView(this).apply {
+            isFillViewport = true
+            addView(root)
+        })
         render()
     }
 
@@ -113,7 +123,7 @@ class KickAccountActivity : AppCompatActivity() {
                 text = KickAccount.name(this@KickAccountActivity) ?: ""
                 textSize = 20f
                 setPadding(dp(16), dp(12), 0, 0)
-            })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             root.addView(row)
             root.addView(Button(this).apply {
                 setText(R.string.pipevr_accounts_sign_out)

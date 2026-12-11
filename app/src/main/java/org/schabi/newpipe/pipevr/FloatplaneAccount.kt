@@ -9,6 +9,7 @@ import android.util.TypedValue
 import android.webkit.CookieManager
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.PreferenceManager
@@ -43,6 +44,11 @@ class FloatplaneAccountActivity : AppCompatActivity() {
     private lateinit var root: LinearLayout
     private var changed = false
 
+    /** a phone held upright or a small screen: less side padding */
+    private val isNarrowScreen: Boolean
+        get() = resources.configuration.screenWidthDp < 600
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Localization.assureCorrectAppLanguage(this)
         super.onCreate(savedInstanceState)
@@ -50,10 +56,13 @@ class FloatplaneAccountActivity : AppCompatActivity() {
         title = getString(R.string.pipevr_floatplane_account)
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = (32 * resources.displayMetrics.density).toInt()
+            val pad = ((if (isNarrowScreen) 16 else 32) * resources.displayMetrics.density).toInt()
             setPadding(pad, pad, pad, pad)
         }
-        setContentView(root)
+        setContentView(ScrollView(this).apply {
+            isFillViewport = true
+            addView(root)
+        })
         render()
     }
 

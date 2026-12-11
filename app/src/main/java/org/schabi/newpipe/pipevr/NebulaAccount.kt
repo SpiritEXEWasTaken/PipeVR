@@ -8,6 +8,7 @@ import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -69,6 +70,11 @@ class NebulaAccountActivity : AppCompatActivity() {
     private val disposables = CompositeDisposable()
     private var changed = false
 
+    /** a phone held upright or a small screen: less side padding */
+    private val isNarrowScreen: Boolean
+        get() = resources.configuration.screenWidthDp < 600
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Localization.assureCorrectAppLanguage(this)
         super.onCreate(savedInstanceState)
@@ -76,10 +82,13 @@ class NebulaAccountActivity : AppCompatActivity() {
         title = getString(R.string.pipevr_nebula_account)
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = (32 * resources.displayMetrics.density).toInt()
+            val pad = ((if (isNarrowScreen) 16 else 32) * resources.displayMetrics.density).toInt()
             setPadding(pad, pad, pad, pad)
         }
-        setContentView(root)
+        setContentView(ScrollView(this).apply {
+            isFillViewport = true
+            addView(root)
+        })
         render()
     }
 
